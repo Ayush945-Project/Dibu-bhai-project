@@ -184,11 +184,12 @@ async def scan_pdf(
     )
 
 
-# -------------------- FRONTEND --------------------
-# Paste your FRONTEND_HTML string exactly here
-FRONTEND_HTML = """PASTE YOUR FULL HTML STRING HERE"""
+@app.get("/")
+async def root():
+    return {"message": "RedFlag API is running 🚀"}
 
 
-@app.get("/", response_class=HTMLResponse)
-async def index():
-    return FRONTEND_HTML
+@app.get("/health")
+async def health():
+    return {"status": "ok"}
+
